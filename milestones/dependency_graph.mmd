@@ -1,0 +1,11 @@
+flowchart TD
+  M1A["M1A: Expand 14 v2 Tables & Routing Flags"] --> M2A["M2A: Tenant Dedup & Secrets Vault"]
+  M1A --> M2B["M2B: Microdollar & Encoding Normalizers"]
+  M2A --> M2C["M2C: Dual-Write Versioning & Click Dedup"]
+  M2B --> M2C
+  M2C --> M2D["M2D: Cross-Region Budget Gate & Audit Redaction"]
+  M2D --> M3A["M3A: Resumable Cursor Backfill CLI"]
+  M2D --> M3B["M3B: Online Routed Reads & Lossless Rollback"]
+  M3A --> M4["M4: Offline & Online Shadow Parity Verifier"]
+  M3B --> M4
+  M4 --> M5["M5: Full 24-Test Verifier Gate & Acceptance"]

@@ -1,0 +1,11 @@
+{
+  "seed": 20261227,
+  "content_sha256": "a282cf7c12834ffca91cbb47659aedbc7a12b630f4aafefa18f4a96803985a9d",
+  "tables": {
+    "legacy_advertisers": 118,
+    "legacy_campaigns": 240,
+    "legacy_creatives": 100,
+    "legacy_ad_events": 427,
+    "legacy_ledger_entries": 320
+  }
+}

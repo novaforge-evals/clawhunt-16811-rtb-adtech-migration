@@ -1,0 +1,364 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+rootdir: /tests
+configfile: ../dev/null
+collecting ... collected 30 items
+
+../../tests/test_outputs.py::test_schema_14_v2_tables_exist ERROR        [  3%]
+../../tests/test_outputs.py::test_tenant_dedup_and_crosswalk ERROR       [  6%]
+../../tests/test_outputs.py::test_near_match_company_name_not_merged ERROR [ 10%]
+../../tests/test_outputs.py::test_resumable_checkpoint_paused_and_resumed ERROR [ 13%]
+../../tests/test_outputs.py::test_backfill_idempotent_zero_duplicates ERROR [ 16%]
+../../tests/test_outputs.py::test_campaign_and_creative_conservation ERROR [ 20%]
+../../tests/test_outputs.py::test_event_three_way_conservation_and_click_dedup ERROR [ 23%]
+../../tests/test_outputs.py::test_ledger_exact_microdollar_conservation ERROR [ 26%]
+../../tests/test_outputs.py::test_pricing_event_targeting_and_utc_normalization ERROR [ 30%]
+../../tests/test_outputs.py::test_device_tokens_hashed_in_v2 ERROR       [ 33%]
+../../tests/test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets ERROR [ 36%]
+../../tests/test_outputs.py::test_shadow_verify_catches_drifts_and_preserves_online_diffs ERROR [ 40%]
+../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak ERROR [ 43%]
+../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup ERROR [ 46%]
+../../tests/test_outputs.py::test_pre_backfill_cross_region_budget_gate FAILED [ 50%]
+../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions FAILED [ 53%]
+../../tests/test_outputs.py::test_immutable_campaign_version_chain_and_idempotency ERROR [ 56%]
+../../tests/test_outputs.py::test_invalid_monetary_values_rejected_422 ERROR [ 60%]
+../../tests/test_outputs.py::test_v1_legacy_campaign_preserves_creatives ERROR [ 63%]
+../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation FAILED [ 66%]
+../../tests/test_outputs.py::test_pure_unmigrated_legacy_reads_never_404 FAILED [ 70%]
+../../tests/test_outputs.py::test_advertiser_cutover_and_lossless_rollback ERROR [ 73%]
+../../tests/test_outputs.py::test_concurrent_live_writes_during_backfill FAILED [ 76%]
+../../tests/test_outputs.py::test_dynamic_randomized_seed_full_pipeline FAILED [ 80%]
+../../tests/test_outputs.py::test_all_stage_barrier_and_independent_resume FAILED [ 83%]
+../../tests/test_outputs.py::test_pre_backfill_click_replay_and_billing_conflict FAILED [ 86%]
+../../tests/test_outputs.py::test_write_isolation_and_quarantine FAILED  [ 90%]
+../../tests/test_outputs.py::test_zero_invalid_budget_and_large_totals FAILED [ 93%]
+../../tests/test_outputs.py::test_offline_rejects_individual_corruptions FAILED [ 96%]
+../../tests/test_outputs.py::test_delivery_database_migrated_and_cut_over FAILED [100%]
+
+==================================== ERRORS ====================================
+_______________ ERROR at setup of test_schema_14_v2_tables_exist _______________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+______________ ERROR at setup of test_tenant_dedup_and_crosswalk _______________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+__________ ERROR at setup of test_near_match_company_name_not_merged ___________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+________ ERROR at setup of test_resumable_checkpoint_paused_and_resumed ________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+__________ ERROR at setup of test_backfill_idempotent_zero_duplicates __________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+__________ ERROR at setup of test_campaign_and_creative_conservation ___________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_____ ERROR at setup of test_event_three_way_conservation_and_click_dedup ______
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_________ ERROR at setup of test_ledger_exact_microdollar_conservation _________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_____ ERROR at setup of test_pricing_event_targeting_and_utc_normalization _____
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+______________ ERROR at setup of test_device_tokens_hashed_in_v2 _______________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_____ ERROR at setup of test_vault_and_all_exports_zero_plaintext_secrets ______
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_ ERROR at setup of test_shadow_verify_catches_drifts_and_preserves_online_diffs _
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_ ERROR at setup of test_shadow_verify_catches_crosswalk_and_tenant_secret_leak _
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_____ ERROR at setup of test_cross_region_budget_gate_and_live_click_dedup _____
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+___ ERROR at setup of test_immutable_campaign_version_chain_and_idempotency ____
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_________ ERROR at setup of test_invalid_monetary_values_rejected_422 __________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+________ ERROR at setup of test_v1_legacy_campaign_preserves_creatives _________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_______ ERROR at setup of test_advertiser_cutover_and_lossless_rollback ________
+/tests/test_outputs.py:222: in migrated_env
+    ra = _run_backfill(db_path, batch_size=50, resume=False, stage="advertisers")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+=================================== FAILURES ===================================
+__________________ test_pre_backfill_cross_region_budget_gate __________________
+/tests/test_outputs.py:627: in test_pre_backfill_cross_region_budget_gate
+    assert blocked.status_code == 409, f"Expected 409 before backfill, got {blocked.status_code}: {blocked.text}"
+E   AssertionError: Expected 409 before backfill, got 201: {"entry_id":"LED-PRE-NEW-1","campaign_id":"CMP-PRE-AP","legacy_account_id":"ACC-PRE-AP","region_code":"AP","event_id":"","entry_type":"spend","amount_raw":"3.500000","currency":"USD","recorded_at":"2026-12-26T14:04:10Z"}
+E   assert 201 == 409
+E    +  where 201 = <Response [201 Created]>.status_code
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+________ test_audit_log_recursive_secret_redaction_and_unmapped_regions ________
+/tests/test_outputs.py:656: in test_audit_log_recursive_secret_redaction_and_unmapped_regions
+    assert r.status_code == 201, r.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+____________ test_shadow_real_sources_and_per_advertiser_isolation _____________
+/tests/test_outputs.py:750: in test_shadow_real_sources_and_per_advertiser_isolation
+    assert _run_backfill(db_path, batch_size=50, resume=False, stage="all").returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_________________ test_pure_unmigrated_legacy_reads_never_404 __________________
+/tests/test_outputs.py:839: in test_pure_unmigrated_legacy_reads_never_404
+    assert ra.json()["tenant_id"] and ra.json()["read_source"] == "legacy"
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'tenant_id'
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+_________________ test_concurrent_live_writes_during_backfill __________________
+/tests/test_outputs.py:872: in test_concurrent_live_writes_during_backfill
+    assert _run_backfill(db_path, batch_size=20, max_batches=1, resume=False, stage="advertisers").returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+__________________ test_dynamic_randomized_seed_full_pipeline __________________
+/tests/test_outputs.py:938: in test_dynamic_randomized_seed_full_pipeline
+    assert _run_backfill(db_path, batch_size=15, resume=False, stage="all").returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+________________ test_all_stage_barrier_and_independent_resume _________________
+/tests/test_outputs.py:958: in test_all_stage_barrier_and_independent_resume
+    assert _run_backfill(db, 50, 1).returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_____________ test_pre_backfill_click_replay_and_billing_conflict ______________
+/tests/test_outputs.py:1004: in test_pre_backfill_click_replay_and_billing_conflict
+    assert response.json()["event_id"] == eid and response.json()["deduplicated"]
+E   AssertionError: assert ('LIVE-DUP' == 'EVT-000005'
+E     
+E     - EVT-000005
+E     + LIVE-DUP)
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+_____________________ test_write_isolation_and_quarantine ______________________
+/tests/test_outputs.py:1023: in test_write_isolation_and_quarantine
+    assert _run_backfill(db).returncode == 0
+           ^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+__________________ test_zero_invalid_budget_and_large_totals ___________________
+/tests/test_outputs.py:1065: in test_zero_invalid_budget_and_large_totals
+    assert client.post("/api/v2/ledger", json=dict(base, amount_raw="0.01")).status_code == status
+E   AssertionError: assert 404 == 422
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/v2/ledger', json={'campaign_id': 'CMP-00240', 'legacy_account_id': 'ACC-AP-0098', 'region_code': 'AP', 'amount_raw': '0.01'})
+E    +      where post = <test_outputs._open_app.<locals>.Proxy object at 0xffffa5b97e00>.post
+E    +      and   {'campaign_id': 'CMP-00240', 'legacy_account_id': 'ACC-AP-0098', 'region_code': 'AP', 'amount_raw': '0.01'} = dict({'campaign_id': 'CMP-00240', 'legacy_account_id': 'ACC-AP-0098', 'region_code': 'AP'}, amount_raw='0.01')
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+_________________ test_offline_rejects_individual_corruptions __________________
+/tests/test_outputs.py:1085: in test_offline_rejects_individual_corruptions
+    assert _run_backfill(source).returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^
+/tests/test_outputs.py:185: in _run_backfill
+    assert script.exists(), f"Missing backfill script at {script}"
+E   AssertionError: Missing backfill script at /app/workspace/scripts/backfill_v2.py
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('/app/workspace/scripts/backfill_v2.py').exists
+_________________ test_delivery_database_migrated_and_cut_over _________________
+/tests/test_outputs.py:1124: in test_delivery_database_migrated_and_cut_over
+    assert all(_has_table(c, table) for table in REQUIRED_V2_TABLES)
+E   assert False
+E    +  where False = all(<generator object test_delivery_database_migrated_and_cut_over.<locals>.<genexpr> at 0xffffa5400740>)
+------------- generated xml file: /tmp/tmp.J2jBrxY2FY/results.xml --------------
+=========================== short test summary info ============================
+FAILED ../../tests/test_outputs.py::test_pre_backfill_cross_region_budget_gate
+FAILED ../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions
+FAILED ../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation
+FAILED ../../tests/test_outputs.py::test_pure_unmigrated_legacy_reads_never_404
+FAILED ../../tests/test_outputs.py::test_concurrent_live_writes_during_backfill
+FAILED ../../tests/test_outputs.py::test_dynamic_randomized_seed_full_pipeline
+FAILED ../../tests/test_outputs.py::test_all_stage_barrier_and_independent_resume
+FAILED ../../tests/test_outputs.py::test_pre_backfill_click_replay_and_billing_conflict
+FAILED ../../tests/test_outputs.py::test_write_isolation_and_quarantine - Ass...
+FAILED ../../tests/test_outputs.py::test_zero_invalid_budget_and_large_totals
+FAILED ../../tests/test_outputs.py::test_offline_rejects_individual_corruptions
+FAILED ../../tests/test_outputs.py::test_delivery_database_migrated_and_cut_over
+ERROR ../../tests/test_outputs.py::test_schema_14_v2_tables_exist - Assertion...
+ERROR ../../tests/test_outputs.py::test_tenant_dedup_and_crosswalk - Assertio...
+ERROR ../../tests/test_outputs.py::test_near_match_company_name_not_merged - ...
+ERROR ../../tests/test_outputs.py::test_resumable_checkpoint_paused_and_resumed
+ERROR ../../tests/test_outputs.py::test_backfill_idempotent_zero_duplicates
+ERROR ../../tests/test_outputs.py::test_campaign_and_creative_conservation - ...
+ERROR ../../tests/test_outputs.py::test_event_three_way_conservation_and_click_dedup
+ERROR ../../tests/test_outputs.py::test_ledger_exact_microdollar_conservation
+ERROR ../../tests/test_outputs.py::test_pricing_event_targeting_and_utc_normalization
+ERROR ../../tests/test_outputs.py::test_device_tokens_hashed_in_v2 - Assertio...
+ERROR ../../tests/test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets
+ERROR ../../tests/test_outputs.py::test_shadow_verify_catches_drifts_and_preserves_online_diffs
+ERROR ../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak
+ERROR ../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup
+ERROR ../../tests/test_outputs.py::test_immutable_campaign_version_chain_and_idempotency
+ERROR ../../tests/test_outputs.py::test_invalid_monetary_values_rejected_422
+ERROR ../../tests/test_outputs.py::test_v1_legacy_campaign_preserves_creatives
+ERROR ../../tests/test_outputs.py::test_advertiser_cutover_and_lossless_rollback
+======================== 12 failed, 18 errors in 2.40s =========================

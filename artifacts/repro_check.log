@@ -1,0 +1,5 @@
+[repro] Started at 2026-12-26T14:13:17Z
+[repro] Deterministic seed SHA-256 MATCH: a282cf7c12834ffca91cbb47659aedbc7a12b630f4aafefa18f4a96803985a9d
+[repro] Seed manifest tables: {"legacy_advertisers": 118, "legacy_campaigns": 240, "legacy_creatives": 100, "legacy_ad_events": 427, "legacy_ledger_entries": 320}
+[repro] Harbor structure, Dockerfile cleanliness/digest, and workspace sync ALL VERIFIED.
+[repro] Finished cleanly at 2026-12-26T14:13:17Z

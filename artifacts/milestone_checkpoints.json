@@ -1,0 +1,77 @@
+{
+  "python_runtime": "3.13.18",
+  "ran_at_utc": "2026-12-26T14:02:02Z",
+  "total_duration_sec": 11.92,
+  "checkpoints": [
+    {
+      "milestone": "M1",
+      "started_at_utc": "2026-12-26T14:01:49Z",
+      "finished_at_utc": "2026-12-26T14:01:49Z",
+      "duration_sec": 0.017,
+      "wait_sec": 0.0,
+      "observed_billing_tokens": null,
+      "token_measurement_note": "Deterministic checkpoint script (0 LLM tokens consumed)",
+      "output_chars": 86,
+      "exit_code": 0,
+      "status": "PASSED",
+      "command": "python3 milestones/checkpoints/check_m1.py <TMPDIR>/adtech.db",
+      "output": "M1 CHECKPOINT PASSED: 19 tables (5 legacy + 14 v2) + 3 region routing flags verified."
+    },
+    {
+      "milestone": "M2",
+      "started_at_utc": "2026-12-26T14:01:49Z",
+      "finished_at_utc": "2026-12-26T14:01:49Z",
+      "duration_sec": 0.049,
+      "wait_sec": 0.0,
+      "observed_billing_tokens": null,
+      "token_measurement_note": "Deterministic checkpoint script (0 LLM tokens consumed)",
+      "output_chars": 88,
+      "exit_code": 0,
+      "status": "PASSED",
+      "command": "python3 milestones/checkpoints/check_m2.py <TMPDIR>/workspace <TMPDIR>/adtech.db",
+      "output": "M2 CHECKPOINT PASSED: 100 unique tenants (0 false merges), 3-field secrets vault clean."
+    },
+    {
+      "milestone": "M3",
+      "started_at_utc": "2026-12-26T14:01:49Z",
+      "finished_at_utc": "2026-12-26T14:01:49Z",
+      "duration_sec": 0.021,
+      "wait_sec": 0.0,
+      "observed_billing_tokens": null,
+      "token_measurement_note": "Deterministic checkpoint script (0 LLM tokens consumed)",
+      "output_chars": 114,
+      "exit_code": 0,
+      "status": "PASSED",
+      "command": "python3 milestones/checkpoints/check_m3.py <TMPDIR>/adtech.db",
+      "output": "M3 CHECKPOINT PASSED: cmp=228+12/240, crt=90+10/100, evt=400+15+12/427, micros=35132410269+92530392==35224940661."
+    },
+    {
+      "milestone": "M4",
+      "started_at_utc": "2026-12-26T14:01:49Z",
+      "finished_at_utc": "2026-12-26T14:01:50Z",
+      "duration_sec": 0.29,
+      "wait_sec": 0.0,
+      "observed_billing_tokens": null,
+      "token_measurement_note": "Deterministic checkpoint script (0 LLM tokens consumed)",
+      "output_chars": 71,
+      "exit_code": 0,
+      "status": "PASSED",
+      "command": "python3 milestones/checkpoints/check_m4.py <TMPDIR>/workspace <TMPDIR>/adtech.db",
+      "output": "M4 CHECKPOINT PASSED: shadow_verify diff_count=0 across 240 campaigns."
+    },
+    {
+      "milestone": "M5",
+      "started_at_utc": "2026-12-26T14:01:50Z",
+      "finished_at_utc": "2026-12-26T14:02:02Z",
+      "duration_sec": 11.543,
+      "wait_sec": 0.0,
+      "observed_billing_tokens": null,
+      "token_measurement_note": "Deterministic checkpoint script (0 LLM tokens consumed)",
+      "output_chars": 72,
+      "exit_code": 0,
+      "status": "PASSED",
+      "command": "python3 milestones/checkpoints/check_m5.py <TMPDIR>/workspace",
+      "output": "M5 CHECKPOINT PASSED: full 30-test verifier suite exited 0, reward 1.0."
+    }
+  ]
+}

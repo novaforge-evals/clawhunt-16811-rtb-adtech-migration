@@ -1,0 +1,76 @@
+/usr/local/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: /tmp/pytest_cache
+rootdir: /tests
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+../../tests/test_outputs.py::test_schema_14_v2_tables_exist PASSED       [  4%]
+../../tests/test_outputs.py::test_tenant_dedup_and_crosswalk PASSED      [  8%]
+../../tests/test_outputs.py::test_near_match_company_name_not_merged PASSED [ 12%]
+../../tests/test_outputs.py::test_resumable_checkpoint_paused_and_resumed PASSED [ 16%]
+../../tests/test_outputs.py::test_backfill_idempotent_zero_duplicates PASSED [ 20%]
+../../tests/test_outputs.py::test_campaign_and_creative_conservation PASSED [ 25%]
+../../tests/test_outputs.py::test_event_three_way_conservation_and_click_dedup PASSED [ 29%]
+../../tests/test_outputs.py::test_ledger_exact_microdollar_conservation PASSED [ 33%]
+../../tests/test_outputs.py::test_pricing_event_targeting_and_utc_normalization PASSED [ 37%]
+../../tests/test_outputs.py::test_device_tokens_hashed_in_v2 PASSED      [ 41%]
+../../tests/test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets PASSED [ 45%]
+../../tests/test_outputs.py::test_shadow_verify_catches_drifts_and_preserves_online_diffs PASSED [ 50%]
+../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak FAILED [ 54%]
+../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup FAILED [ 58%]
+../../tests/test_outputs.py::test_pre_backfill_cross_region_budget_gate PASSED [ 62%]
+../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions FAILED [ 66%]
+../../tests/test_outputs.py::test_immutable_campaign_version_chain_and_idempotency PASSED [ 70%]
+../../tests/test_outputs.py::test_invalid_monetary_values_rejected_422 PASSED [ 75%]
+../../tests/test_outputs.py::test_v1_legacy_campaign_preserves_creatives PASSED [ 79%]
+../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation FAILED [ 83%]
+../../tests/test_outputs.py::test_pure_unmigrated_legacy_reads_never_404 PASSED [ 87%]
+../../tests/test_outputs.py::test_advertiser_cutover_and_lossless_rollback PASSED [ 91%]
+../../tests/test_outputs.py::test_concurrent_live_writes_during_backfill PASSED [ 95%]
+../../tests/test_outputs.py::test_dynamic_randomized_seed_full_pipeline PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ test_shadow_verify_catches_crosswalk_and_tenant_secret_leak __________
+/tests/test_outputs.py:420: in test_shadow_verify_catches_crosswalk_and_tenant_secret_leak
+    fields = {d["field"] for d in rep["diffs_sample"]}
+                                  ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'diffs_sample'
+______________ test_cross_region_budget_gate_and_live_click_dedup ______________
+/tests/test_outputs.py:475: in test_cross_region_budget_gate_and_live_click_dedup
+    assert e1_dup.status_code == 201 and e1_dup.json()["deduplicated"] is True
+E   assert (200 == 201)
+E    +  where 200 = <Response [200 OK]>.status_code
+________ test_audit_log_recursive_secret_redaction_and_unmapped_regions ________
+/tests/test_outputs.py:551: in test_audit_log_recursive_secret_redaction_and_unmapped_regions
+    assert secret not in details, f"Plaintext secret leaked in ad_audit_log: {secret}"
+E   AssertionError: Plaintext secret leaked in ad_audit_log: 010-12345678
+E   assert '010-12345678' not in '{"override_...s": 5000000}'
+E     
+E     '010-12345678' is contained here:
+E       {"override_reason": "Approved launch surge by VP Finance at 202612261230; ref [REDACTED] and 证件[REDACTED]已核对, mail [REDACTED], dev [REDACTED], tel 010-12345678 / [REDACTED_PHONE]", "region_code": "US", "current_spend_micros": 0, "charge_micros": 9000000, "daily_budget_micros": 5000000}
+E     ?                                                                                                                                                    ++++++++++++
+____________ test_shadow_real_sources_and_per_advertiser_isolation _____________
+/tests/test_outputs.py:656: in test_shadow_real_sources_and_per_advertiser_isolation
+    assert client.post(f"/api/v2/admin/routing/advertiser/{exp_tid1}", json={"read_mode": "shadow", "dual_write_enabled": True}).status_code == 200
+E   AssertionError: assert 404 == 200
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/v2/admin/routing/advertiser/TNT-83AEA038F199', json={'read_mode': 'shadow', 'dual_write_enabled': True})
+E    +      where post = <starlette.testclient.TestClient object at 0xffff83d48af0>.post
+=============================== warnings summary ===============================
+test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets
+  /usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak
+FAILED ../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup
+FAILED ../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions
+FAILED ../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation
+=================== 4 failed, 20 passed, 1 warning in 1.73s ====================

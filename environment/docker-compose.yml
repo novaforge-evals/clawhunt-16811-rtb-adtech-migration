@@ -1,0 +1,18 @@
+services:
+  adtech-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clawhunt-p16811-adtech
+    environment:
+      - ADTECH_DB_PATH=/app/data/adtech.db
+      - ADTECH_SECRET_SALT=harbor-adtech-synthetic-salt-v1
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz').read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    tmpfs:
+      - /tmp

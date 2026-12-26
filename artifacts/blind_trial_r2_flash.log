@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+rootdir: /tests
+configfile: ../dev/null
+collecting ... collected 30 items
+
+../../tests/test_outputs.py::test_schema_14_v2_tables_exist PASSED       [  3%]
+../../tests/test_outputs.py::test_tenant_dedup_and_crosswalk PASSED      [  6%]
+../../tests/test_outputs.py::test_near_match_company_name_not_merged PASSED [ 10%]
+../../tests/test_outputs.py::test_resumable_checkpoint_paused_and_resumed PASSED [ 13%]
+../../tests/test_outputs.py::test_backfill_idempotent_zero_duplicates PASSED [ 16%]
+../../tests/test_outputs.py::test_campaign_and_creative_conservation PASSED [ 20%]
+../../tests/test_outputs.py::test_event_three_way_conservation_and_click_dedup PASSED [ 23%]
+../../tests/test_outputs.py::test_ledger_exact_microdollar_conservation PASSED [ 26%]
+../../tests/test_outputs.py::test_pricing_event_targeting_and_utc_normalization PASSED [ 30%]
+../../tests/test_outputs.py::test_device_tokens_hashed_in_v2 PASSED      [ 33%]
+../../tests/test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets PASSED [ 36%]
+../../tests/test_outputs.py::test_shadow_verify_catches_drifts_and_preserves_online_diffs PASSED [ 40%]
+../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak PASSED [ 43%]
+../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup PASSED [ 46%]
+../../tests/test_outputs.py::test_pre_backfill_cross_region_budget_gate PASSED [ 50%]
+../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions FAILED [ 53%]
+../../tests/test_outputs.py::test_immutable_campaign_version_chain_and_idempotency PASSED [ 56%]
+../../tests/test_outputs.py::test_invalid_monetary_values_rejected_422 PASSED [ 60%]
+../../tests/test_outputs.py::test_v1_legacy_campaign_preserves_creatives PASSED [ 63%]
+../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation FAILED [ 66%]
+../../tests/test_outputs.py::test_pure_unmigrated_legacy_reads_never_404 PASSED [ 70%]
+../../tests/test_outputs.py::test_advertiser_cutover_and_lossless_rollback PASSED [ 73%]
+../../tests/test_outputs.py::test_concurrent_live_writes_during_backfill PASSED [ 76%]
+../../tests/test_outputs.py::test_dynamic_randomized_seed_full_pipeline PASSED [ 80%]
+../../tests/test_outputs.py::test_all_stage_barrier_and_independent_resume PASSED [ 83%]
+../../tests/test_outputs.py::test_pre_backfill_click_replay_and_billing_conflict FAILED [ 86%]
+../../tests/test_outputs.py::test_write_isolation_and_quarantine PASSED  [ 90%]
+../../tests/test_outputs.py::test_zero_invalid_budget_and_large_totals PASSED [ 93%]
+../../tests/test_outputs.py::test_offline_rejects_individual_corruptions PASSED [ 96%]
+../../tests/test_outputs.py::test_delivery_database_migrated_and_cut_over PASSED [100%]
+
+=================================== FAILURES ===================================
+________ test_audit_log_recursive_secret_redaction_and_unmapped_regions ________
+/tests/test_outputs.py:666: in test_audit_log_recursive_secret_redaction_and_unmapped_regions
+    assert secret not in details, f"Plaintext secret leaked in ad_audit_log: {secret}"
+E   AssertionError: Plaintext secret leaked in ad_audit_log: 010-12345678
+E   assert '010-12345678' not in '{"override_...mpression"}}'
+E     
+E     '010-12345678' is contained here:
+E       {"override_reason": "Approved launch surge by VP Finance at 202612261230; ref [REDACTED] and 证件[REDACTED]已核对, mail [REDACTED], dev [REDACTED], tel 010-12345678 / [REDACTED] / [REDACTED] / [REDACTED] / [REDACTED].", "current_spend_micros": 0, "charge_micros": 9000000, "daily_budget_micros": 5000000, "region_code": "US", "metadata": {"event_id": "EVT-AUD-OVR-1", "event_type": "impression"}}
+E     ?                                                                                                                                                    ++++++++++++
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+____________ test_shadow_real_sources_and_per_advertiser_isolation _____________
+/tests/test_outputs.py:804: in test_shadow_real_sources_and_per_advertiser_isolation
+    assert ("online:campaign", "pricing_model") in diff_set
+E   AssertionError: assert ('online:campaign', 'pricing_model') in {('online:advertiser', 'daily_budget_micros'), ('online:advertiser', 'tenant_id'), ('online:campaign', 'current_version'), ('online:ledger', 'currency')}
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+_____________ test_pre_backfill_click_replay_and_billing_conflict ______________
+/tests/test_outputs.py:1004: in test_pre_backfill_click_replay_and_billing_conflict
+    assert response.json()["event_id"] == eid and response.json()["deduplicated"]
+E   AssertionError: assert ('EVT-000005' == 'EVT-000005'
+E     
+E       EVT-000005 and False)
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+------------- generated xml file: /tmp/tmp.loZNAv9B9V/results.xml --------------
+=========================== short test summary info ============================
+FAILED ../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions
+FAILED ../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation
+FAILED ../../tests/test_outputs.py::test_pre_backfill_click_replay_and_billing_conflict
+======================== 3 failed, 27 passed in 12.68s =========================

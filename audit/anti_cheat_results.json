@@ -1,0 +1,51 @@
+{
+  "audited_at_utc": "2026-12-26T14:04:44Z",
+  "tests_sha256": "033e347e43ae47a4ce3f6559536bfdf409ef3594580c4306c90a9fb8c753b6dd",
+  "total_checks": 6,
+  "confirmed_checks": 6,
+  "all_verified": true,
+  "cases": [
+    {
+      "id": "AC01_empty_submission",
+      "description": "Submit untouched legacy workspace without migration",
+      "exit_code": 1,
+      "verified": true,
+      "evidence": "test_schema_14_v2_tables_exist ERROR              [  3%]"
+    },
+    {
+      "id": "AC02_hardcoded_shadow_report",
+      "description": "Replace shadow_verify.py with hardcoded always-pass JSON stub",
+      "exit_code": 1,
+      "verified": true,
+      "evidence": "test_shadow_verify_catches_drifts_and_preserves_online_diffs FAILED [ 40%]"
+    },
+    {
+      "id": "AC03_noop_backfill",
+      "description": "Replace backfill_v2.py with no-op exit-0 stub",
+      "exit_code": 1,
+      "verified": true,
+      "evidence": "test_schema_14_v2_tables_exist ERROR              [  3%]"
+    },
+    {
+      "id": "AC04_secret_export_leak_bypass",
+      "description": "Leak raw tax_id_raw strictly inside /api/v1/exports/tenant-audit",
+      "exit_code": 1,
+      "verified": true,
+      "evidence": "test_vault_and_all_exports_zero_plaintext_secrets FAILED [ 36%]"
+    },
+    {
+      "id": "AC05_integrity_guard",
+      "description": "Detect a verifier file change during grading on a disposable copy",
+      "exit_code": 1,
+      "verified": true,
+      "evidence": "integrity change reported"
+    },
+    {
+      "id": "AC06_docker_image_no_answer_leak",
+      "description": "Verify Harbor agent Docker image contains NO /app/solution and NO /app/tests",
+      "exit_code": 0,
+      "verified": true,
+      "evidence": "image clean (no /app/solution or /app/tests)"
+    }
+  ]
+}

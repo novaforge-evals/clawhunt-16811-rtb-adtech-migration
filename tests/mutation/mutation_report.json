@@ -1,0 +1,229 @@
+{
+  "total_mutants": 22,
+  "killed": 22,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "total_duration_sec": 41.65,
+  "results": [
+    {
+      "id": "M01_overwrite_version_no",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Reuse current_version instead of appending immutable version",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 2.78,
+      "caught_by": "test_immutable_campaign_version_chain_and_idempotency",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M02_break_tenant_dedup",
+      "file": "scripts/backfill_v2.py",
+      "description": "Skip cross-region tenant deduplication",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.6,
+      "caught_by": "test_tenant_dedup_and_crosswalk",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M03_false_merge_near_match",
+      "file": "scripts/backfill_v2.py",
+      "description": "Falsely merge distinct advertisers sharing name+currency",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.64,
+      "caught_by": "test_tenant_dedup_and_crosswalk",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M04_silent_drop_orphan_creative",
+      "file": "scripts/backfill_v2.py",
+      "description": "Silently drop orphan creatives",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.98,
+      "caught_by": "test_campaign_and_creative_conservation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M05_silent_drop_invalid_campaign",
+      "file": "scripts/backfill_v2.py",
+      "description": "Silently drop invalid pricing model campaigns",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.98,
+      "caught_by": "test_campaign_and_creative_conservation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M06_skip_click_dedup_backfill",
+      "file": "scripts/backfill_v2.py",
+      "description": "Disable click fingerprint deduplication in backfill",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.94,
+      "caught_by": "test_event_three_way_conservation_and_click_dedup",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M07_break_checkpoint_resume",
+      "file": "scripts/backfill_v2.py",
+      "description": "Ignore checkpoint cursor on --resume",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.94,
+      "caught_by": "test_resumable_checkpoint_paused_and_resumed",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M08_float_microdollar_drift",
+      "file": "adtech_service/app/normalizers.py",
+      "description": "Replace Decimal exact microdollars with lossy float",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.94,
+      "caught_by": "test_ledger_exact_microdollar_conservation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M09_allow_negative_amount",
+      "file": "adtech_service/app/normalizers.py",
+      "description": "Allow negative monetary values instead of rejecting them",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 0.94,
+      "caught_by": "test_campaign_and_creative_conservation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M10_leak_device_token_plaintext",
+      "file": "scripts/backfill_v2.py",
+      "description": "Store raw device_token_raw unhashed in ad_events_v2",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 1.13,
+      "caught_by": "test_device_tokens_hashed_in_v2",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M11_leak_api_key_in_vault",
+      "file": "scripts/backfill_v2.py",
+      "description": "Store plaintext api_key_raw inside vault masked column",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 1.04,
+      "caught_by": "test_vault_and_all_exports_zero_plaintext_secrets",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M12_leak_email_in_spend_summary",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Leak plaintext billing_email strictly in spend_summary_deidentified",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 1.21,
+      "caught_by": "test_vault_and_all_exports_zero_plaintext_secrets",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M13_leak_tax_id_in_tenant_audit",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Leak plaintext tax_id_raw strictly in export_tenant_audit_deidentified",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 1.21,
+      "caught_by": "test_vault_and_all_exports_zero_plaintext_secrets",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M14_bypass_budget_gate_409",
+      "file": "adtech_service/app/safety.py",
+      "description": "Bypass cross-region daily budget 409 block",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 2.37,
+      "caught_by": "test_cross_region_budget_gate_and_live_click_dedup",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M15_skip_pre_backfill_legacy_spend",
+      "file": "adtech_service/app/safety.py",
+      "description": "Ignore unmigrated legacy_ledger_entries in budget gate",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 2.65,
+      "caught_by": "test_pre_backfill_cross_region_budget_gate",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M16_disable_campaign_create_idempotency",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Disable campaign create idempotency_key guard",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 3.21,
+      "caught_by": "test_immutable_campaign_version_chain_and_idempotency",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M17_disable_live_click_dedup",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Allow duplicate live clicks to double-charge ledger",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 2.51,
+      "caught_by": "test_cross_region_budget_gate_and_live_click_dedup",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M18_pollute_shadow_with_wrong_tenant",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Return corrupted v2 tenant_id instead of legacy-authoritative tenant_id in shadow mode",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 3.98,
+      "caught_by": "test_shadow_real_sources_and_per_advertiser_isolation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M19_skip_online_shadow_diff_write",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Skip persisting online shadow read diffs",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 3.77,
+      "caught_by": "test_shadow_real_sources_and_per_advertiser_isolation",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M20_wipe_online_diffs_in_offline_shadow",
+      "file": "scripts/shadow_verify.py",
+      "description": "Wipe online shadow diffs during offline shadow_verify",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 1.78,
+      "caught_by": "test_shadow_verify_catches_drifts_and_preserves_online_diffs",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M21_skip_audit_recursive_redaction",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Write raw audit payload without recursive secret redaction",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 2.99,
+      "caught_by": "test_audit_log_recursive_secret_redaction_and_unmapped_regions",
+      "exception": "AssertionError"
+    },
+    {
+      "id": "M22_break_legacy_route_wrong_source",
+      "file": "adtech_service/app/migration_repo.py",
+      "description": "Report wrong read source on legacy ledger read",
+      "killed": true,
+      "exit_code": 1,
+      "duration_sec": 3.95,
+      "caught_by": "test_pure_unmigrated_legacy_reads_never_404",
+      "exception": "AssertionError"
+    }
+  ]
+}

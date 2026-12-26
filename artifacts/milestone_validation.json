@@ -1,0 +1,75 @@
+{
+  "valid": true,
+  "dag_nodes": [
+    "M1A",
+    "M2A",
+    "M2B",
+    "M2C",
+    "M2D",
+    "M3A",
+    "M3B",
+    "M4",
+    "M5"
+  ],
+  "topological_order": [
+    "M1A",
+    "M2A",
+    "M2B",
+    "M2C",
+    "M2D",
+    "M3A",
+    "M3B",
+    "M4",
+    "M5"
+  ],
+  "edges": [
+    [
+      "M1A",
+      "M2A"
+    ],
+    [
+      "M1A",
+      "M2B"
+    ],
+    [
+      "M2A",
+      "M2C"
+    ],
+    [
+      "M2B",
+      "M2C"
+    ],
+    [
+      "M2C",
+      "M2D"
+    ],
+    [
+      "M2D",
+      "M3A"
+    ],
+    [
+      "M2D",
+      "M3B"
+    ],
+    [
+      "M3A",
+      "M4"
+    ],
+    [
+      "M3B",
+      "M4"
+    ],
+    [
+      "M4",
+      "M5"
+    ]
+  ],
+  "checkpoints": [
+    "check_m1.py",
+    "check_m2.py",
+    "check_m3.py",
+    "check_m4.py",
+    "check_m5.py"
+  ],
+  "metric_records": 5
+}

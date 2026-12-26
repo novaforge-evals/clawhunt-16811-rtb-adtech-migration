@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+[metadata]
+task_id = "clawhunt-16811-rtb-adtech-zero-downtime-migration"
+title = "Multi-Tenant RTB AdTech & Billing Ledger Zero-Downtime Migration"
+domain = "adtech-rtb-billing"
+task_type = "large-scale-migration-and-upgrade"
+difficulty = "hard"
+author = "NovaForgeStudio"
+license = "Apache-2.0"
+ai_training_allowed = true
+synthetic_data_only = true
+tags = [
+  "adtech",
+  "rtb",
+  "zero-downtime-migration",
+  "multi-tenant-deduplication",
+  "microdollar-conservation",
+  "click-idempotency",
+  "budget-gate",
+  "secret-isolation",
+  "immutable-versioning",
+  "resumable-backfill",
+  "shadow-read",
+  "lossless-rollback",
+  "fastapi",
+  "sqlite-wal",
+]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 300.0

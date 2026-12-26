@@ -1,0 +1,104 @@
+[solve.sh] Applying reference patch_files to: /app/workspace
+[solve.sh] Running resumable backfill (all stages) on /app/data/adtech.db
+{
+  "stages": [
+    {
+      "job": "backfill_advertisers",
+      "batches_completed": 1,
+      "processed": 118,
+      "quarantined": 0,
+      "last_cursor": "ACC-US-D017",
+      "eof": true
+    },
+    {
+      "job": "backfill_campaigns",
+      "batches_completed": 1,
+      "processed": 228,
+      "quarantined": 12,
+      "last_cursor": "CMP-00240",
+      "eof": true
+    },
+    {
+      "job": "backfill_creatives",
+      "batches_completed": 1,
+      "processed": 90,
+      "quarantined": 10,
+      "last_cursor": "CRT-ORPH-0010",
+      "eof": true
+    },
+    {
+      "job": "backfill_events",
+      "batches_completed": 2,
+      "processed": 415,
+      "quarantined": 12,
+      "last_cursor": "EVT-INV-0012",
+      "eof": true
+    },
+    {
+      "job": "backfill_ledger",
+      "batches_completed": 2,
+      "processed": 306,
+      "quarantined": 14,
+      "last_cursor": "LED-000320",
+      "eof": true
+    }
+  ]
+}
+[solve.sh] Running offline shadow-read parity verifier on /app/data/adtech.db
+{
+  "passed": true,
+  "diff_count": 0,
+  "tenants_v2": 100,
+  "campaigns_v2": 228,
+  "campaigns_quarantined": 12,
+  "creatives_v2": 90,
+  "creatives_quarantined": 10,
+  "events_v2": 400,
+  "events_deduped": 15,
+  "events_quarantined": 12,
+  "legacy_parseable_micros": 35224940661,
+  "v2_amount_micros": 35132410269,
+  "quarantined_parseable_micros": 92530392
+}
+[solve.sh] Cutting over region routing flags to v2 (dual-write kept enabled for lossless rollback)
+[solve.sh] All regions cut over to v2 with dual_write_enabled=1
+[solve.sh] Reference solution applied cleanly.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+rootdir: /tests
+configfile: ../dev/null
+collecting ... collected 30 items
+
+../../tests/test_outputs.py::test_schema_14_v2_tables_exist PASSED       [  3%]
+../../tests/test_outputs.py::test_tenant_dedup_and_crosswalk PASSED      [  6%]
+../../tests/test_outputs.py::test_near_match_company_name_not_merged PASSED [ 10%]
+../../tests/test_outputs.py::test_resumable_checkpoint_paused_and_resumed PASSED [ 13%]
+../../tests/test_outputs.py::test_backfill_idempotent_zero_duplicates PASSED [ 16%]
+../../tests/test_outputs.py::test_campaign_and_creative_conservation PASSED [ 20%]
+../../tests/test_outputs.py::test_event_three_way_conservation_and_click_dedup PASSED [ 23%]
+../../tests/test_outputs.py::test_ledger_exact_microdollar_conservation PASSED [ 26%]
+../../tests/test_outputs.py::test_pricing_event_targeting_and_utc_normalization PASSED [ 30%]
+../../tests/test_outputs.py::test_device_tokens_hashed_in_v2 PASSED      [ 33%]
+../../tests/test_outputs.py::test_vault_and_all_exports_zero_plaintext_secrets PASSED [ 36%]
+../../tests/test_outputs.py::test_shadow_verify_catches_drifts_and_preserves_online_diffs PASSED [ 40%]
+../../tests/test_outputs.py::test_shadow_verify_catches_crosswalk_and_tenant_secret_leak PASSED [ 43%]
+../../tests/test_outputs.py::test_cross_region_budget_gate_and_live_click_dedup PASSED [ 46%]
+../../tests/test_outputs.py::test_pre_backfill_cross_region_budget_gate PASSED [ 50%]
+../../tests/test_outputs.py::test_audit_log_recursive_secret_redaction_and_unmapped_regions PASSED [ 53%]
+../../tests/test_outputs.py::test_immutable_campaign_version_chain_and_idempotency PASSED [ 56%]
+../../tests/test_outputs.py::test_invalid_monetary_values_rejected_422 PASSED [ 60%]
+../../tests/test_outputs.py::test_v1_legacy_campaign_preserves_creatives PASSED [ 63%]
+../../tests/test_outputs.py::test_shadow_real_sources_and_per_advertiser_isolation PASSED [ 66%]
+../../tests/test_outputs.py::test_pure_unmigrated_legacy_reads_never_404 PASSED [ 70%]
+../../tests/test_outputs.py::test_advertiser_cutover_and_lossless_rollback PASSED [ 73%]
+../../tests/test_outputs.py::test_concurrent_live_writes_during_backfill PASSED [ 76%]
+../../tests/test_outputs.py::test_dynamic_randomized_seed_full_pipeline PASSED [ 80%]
+../../tests/test_outputs.py::test_all_stage_barrier_and_independent_resume PASSED [ 83%]
+../../tests/test_outputs.py::test_pre_backfill_click_replay_and_billing_conflict PASSED [ 86%]
+../../tests/test_outputs.py::test_write_isolation_and_quarantine PASSED  [ 90%]
+../../tests/test_outputs.py::test_zero_invalid_budget_and_large_totals PASSED [ 93%]
+../../tests/test_outputs.py::test_offline_rejects_individual_corruptions PASSED [ 96%]
+../../tests/test_outputs.py::test_delivery_database_migrated_and_cut_over PASSED [100%]
+
+------------- generated xml file: /tmp/tmp.jPxQq2ig8a/results.xml --------------
+============================= 30 passed in 12.71s ==============================
